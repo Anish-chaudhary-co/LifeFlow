@@ -9,6 +9,7 @@ import { FaTimes } from "react-icons/fa";
 import { FaBars } from "react-icons/fa";
 import { MdDashboard, MdHistory } from "react-icons/md";
 import { FaUser, FaCalendarAlt } from "react-icons/fa";
+import Logo from "../../assets/logo.png";
 
 import { UserContext } from "../../Context/AuthContext";
 const API_URL =
@@ -51,11 +52,13 @@ const Navbar = () => {
           className="h-screen w-72 border-r border-slate-300 bg-white p-6 bg-cover"
           style={{ backgroundImage: `url(${DasBackground})` }}
         >
-          <div className="flex justify-between">
-            <p className="font-bold text-xl">logo</p>
+          <div className="flex justify-between gap-4">
+            <div className="flex items-center">
+              <img src={Logo} alt="logo" />
+            </div>
             <NavLink
               to="/"
-              className="flex items-center gap-3 hover:text-rose-500"
+              className="flex items-center font-bold gap-2 text-xl hover:text-rose-500"
             >
               <FaHome size={20} />
               Home
@@ -149,8 +152,10 @@ const Navbar = () => {
 
       {/* for mobile */}
       <div className="md:hidden mt-20">
-        <div className="flex fixed top-0 justify-between items-center w-screen h-16 border-b border-slate-300 bg-rose-400 px-6">
-          <p className="font-bold text-xl">logo</p>
+        <div className="flex fixed top-0 z-50 justify-between items-center w-screen h-16 border-b border-slate-300 shadow-xl bg-white px-6">
+          <div className="flex items-center h-40 w-40">
+            <img src={Logo} alt="logo" />
+          </div>
           <button
             type="button"
             aria-label="Toggle navigation menu"
@@ -162,14 +167,14 @@ const Navbar = () => {
         </div>
 
         <div
-          className={`fixed left-0 top-16 z-50 flex h-[calc(100vh-4rem)] w-64 flex-col bg-gray-700 p-4 shadow-2xl transition-transform duration-200 ${
+          className={`fixed left-0 top-16 z-50 flex h-[calc(100vh-4rem)] w-64 flex-col bg-rose-200 p-4 shadow-2xl transition-transform duration-200 ${
             open ? "translate-x-0" : "-translate-x-full"
           }`}
         >
           <NavLink
             to="/"
             onClick={() => setOpen(false)}
-            className="flex items-center gap-3 text-white hover:text-rose-500"
+            className="flex items-center gap-3 font-bold text-xl hover:text-rose-500"
           >
             <FaHome size={20} />
             Home
@@ -177,14 +182,12 @@ const Navbar = () => {
 
           <div className="mt-6 flex h-full flex-col justify-between">
             <div className="flex flex-col gap-4">
-              <span className="text-slate-400 font-bold text-lg">
-                DASHBOARD
-              </span>
+              <span className=" font-bold text-lg">DASHBOARD</span>
               <NavLink
                 to="/dashboard/overview"
                 onClick={() => setOpen(false)}
                 className={({ isActive }) =>
-                  `flex items-center gap-3 text-slate-600 p-2 rounded-lg hover:text-black hover:bg-rose-500 ${isActive ? "bg-rose-400" : "bg-white"}`
+                  `flex items-center gap-3 p-2 rounded-lg hover:text-black hover:bg-rose-500 ${isActive ? "bg-rose-400 " : "bg-white"}`
                 }
               >
                 <MdDashboard size={20} />
@@ -194,7 +197,7 @@ const Navbar = () => {
                 to="/dashboard/myProfile"
                 onClick={() => setOpen(false)}
                 className={({ isActive }) =>
-                  `flex items-center gap-3 text-slate-600 p-2 rounded-lg hover:text-black hover:bg-rose-500 ${isActive ? "bg-rose-400" : "bg-white"} `
+                  `flex items-center gap-3 p-2 rounded-lg hover:text-black hover:bg-rose-500 ${isActive ? "bg-rose-400" : "bg-white"} `
                 }
               >
                 <FaUser size={20} /> My profile
@@ -203,7 +206,7 @@ const Navbar = () => {
                 to="/dashboard/bloodRequest"
                 onClick={() => setOpen(false)}
                 className={({ isActive }) =>
-                  `flex items-center gap-3 text-slate-600 p-2 rounded-lg hover:text-black hover:bg-rose-500 ${isActive ? "bg-rose-400" : "bg-white"} `
+                  `flex items-center gap-3 p-2 rounded-lg hover:text-black hover:bg-rose-500 ${isActive ? "bg-rose-400" : "bg-white"} `
                 }
               >
                 <FaCalendarAlt size={20} /> Blood request
@@ -212,7 +215,7 @@ const Navbar = () => {
                 to="/dashboard/requestResponse"
                 onClick={() => setOpen(false)}
                 className={({ isActive }) =>
-                  `flex items-center gap-3 text-slate-600 p-2 rounded-lg hover:text-black hover:bg-rose-500 ${isActive ? "bg-rose-400" : "bg-white"} `
+                  `flex items-center gap-3 p-2 rounded-lg hover:text-black hover:bg-rose-500 ${isActive ? "bg-rose-400" : "bg-white"} `
                 }
               >
                 <MdHistory size={20} /> Request Response
@@ -221,7 +224,7 @@ const Navbar = () => {
                 to="/dashboard/confirmDonor"
                 onClick={() => setOpen(false)}
                 className={({ isActive }) =>
-                  `flex items-center gap-3 text-slate-600 p-2 rounded-lg hover:text-black hover:bg-rose-500 ${isActive ? "bg-rose-400" : "bg-white"} `
+                  `flex items-center gap-3 p-2 rounded-lg hover:text-black hover:bg-rose-500 ${isActive ? "bg-rose-400" : "bg-white"} `
                 }
               >
                 <MdHistory size={20} /> Confirmed Donor
@@ -229,20 +232,20 @@ const Navbar = () => {
             </div>
 
             <div>
-              <span className="font-semibold text-white">SUPPORT</span>
+              <span className="font-semibold ">SUPPORT</span>
               <div className="mt-2 mb-6 flex flex-col gap-3">
-                <NavLink className="flex gap-3 items-center text-white hover:text-rose-500">
+                {/* <NavLink className="flex gap-3 items-center hover:text-rose-500">
                   <MdHelpOutline size={20} />
                   Help center
                 </NavLink>
-                <NavLink className="flex gap-3 items-center text-white hover:text-rose-500">
+                <NavLink className="flex gap-3 items-center hover:text-rose-500">
                   <MdSettings size={20} />
                   Setting
-                </NavLink>
+                </NavLink> */}
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="flex gap-3 items-center text-left text-white hover:text-rose-500"
+                  className="flex gap-3 items-center text-left font-bold hover:text-rose-500"
                 >
                   <MdLogout size={20} />
                   Logout

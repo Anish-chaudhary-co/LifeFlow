@@ -1,5 +1,15 @@
 import { useState, useEffect } from "react";
-import { FaTimes } from "react-icons/fa";
+import {
+  FaTimes,
+  FaMapMarkedAlt,
+  FaPhone,
+  FaMailBulk,
+  FaCalendarAlt,
+  FaTint,
+  FaVenusMars,
+  FaUser,
+  FaCheck,
+} from "react-icons/fa";
 
 const RequestResponse = ({ setShowResponseDetail, request }) => {
   const [gettingResponse, setGettingResponse] = useState(false);
@@ -100,12 +110,14 @@ const RequestResponse = ({ setShowResponseDetail, request }) => {
   };
   return (
     <div className="flex justify-center items-center fixed inset-0 z-50 bg-black/70">
-      <div className="max-h-[80vh] w-full max-w-2xl overflow-y-auto p-6 rounded-lg relative bg-slate-300 shadow-2xl">
+      <div className="max-h-[80vh] w-full max-w-2xl overflow-y-auto rounded-lg bg-white absolute shadow-2xl">
         <FaTimes
           className="absolute top-3 right-3 cursor-pointer"
           onClick={() => setShowResponseDetail(false)}
         />
-        <h2 className="mb-4 text-xl font-bold">Donor responses</h2>
+        <h2 className="flex gap-4 mt-4 items-center mb-4 text-xl font-bold px-12 py-2">
+          <FaTint size={40} color="red" /> Donor responses
+        </h2>
         {gettingResponse && <p>Loading responses...</p>}
         {!gettingResponse && feedback && (
           <p role="alert" className="text-rose-600">
@@ -115,43 +127,86 @@ const RequestResponse = ({ setShowResponseDetail, request }) => {
         {!gettingResponse &&
           !feedback &&
           responseDetail.map((donor) => (
-            <div
-              key={donor.id}
-              className="bg-white mb-4 rounded-lg shadow-2xl p-4 relative"
-            >
-              <p>
-                <strong>Name:</strong> {donor.FullName}
-              </p>
-              <p>
-                <strong>Gender:</strong> {donor.Gender}
-              </p>
-              <p>
-                <strong>Date of birth:</strong> {donor.DateOfBirth}
-              </p>
-              <p>
-                <strong>Blood group:</strong> {donor.BloodGroup}
-              </p>
-              <p>
-                <strong>Phone:</strong> {donor.Phone}
-              </p>
-              <p>
-                <strong>Address:</strong> {donor.Address}
-                <strong>Address:</strong> {donor.request_id}
-              </p>
-              <p>
-                <strong>Message:</strong> {donor.message}
-              </p>
-              <div className="flex gap-4 absolute right-4 bottom-4">
+            <div key={donor.id} className="">
+              <hr className="text-rose-300" />
+
+              {/* responses */}
+              <div className="flex gap-4 md:gap-10 p-4 bg-slate-200">
+                <div className="flex flex-col items-center gap-2">
+                  <span className="flex items-center justify-center h-20 w-20 rounded-4xl border">
+                    <FaUser size={60} />
+                  </span>
+
+                  <p> {donor.FullName}</p>
+
+                  <span className="flex text-sm px-2 justify-center rounded-lg text-red-500 bg-rose-200">
+                    <FaVenusMars size="20" />
+                    {donor.Gender}
+                  </span>
+                </div>
+                {/* for vertical line */}
+                <div className="w-px h-60 bg-rose-400"></div>
+
+                <div className="flex flex-col gap-2">
+                  <p className="flex gap-6">
+                    <span className="flex gap-3 items-center">
+                      <FaCalendarAlt size="20" />
+                      Date of birth:
+                    </span>{" "}
+                    {donor.DateOfBirth}
+                  </p>
+                  <p className="flex gap-6">
+                    <span className="flex gap-3 items-center">
+                      {" "}
+                      <FaTint color="red" size="20" />
+                      Blood group:
+                    </span>{" "}
+                    <span className="flex gap-3 items-center justify-center py-1 w-8 rounded-lg font-bold text-red-500 bg-rose-200">
+                      {donor.BloodGroup}
+                    </span>
+                  </p>
+                  <p className="flex gap-6">
+                    <span className="flex gap-3 items-center">
+                      <FaPhone size="20" /> Phone:
+                    </span>{" "}
+                    {donor.Phone}
+                  </p>
+                  <p className="flex gap-6">
+                    <span className="flex gap-3 items-center">
+                      {" "}
+                      <FaMapMarkedAlt size="20" color="red" />
+                      Patient address:
+                    </span>{" "}
+                    {donor.Address}
+                  </p>
+                  <p className="flex gap-6">
+                    <span className="flex gap-3 items-center">
+                      <FaMapMarkedAlt size="20" color="green" /> Donor address:
+                    </span>{" "}
+                    {donor.request_id}
+                  </p>
+                  <p className="flex gap-6">
+                    <span className="flex gap-3 items-center">
+                      <FaMailBulk size="20" /> Message:
+                    </span>{" "}
+                    {donor.message}
+                  </p>
+                </div>
+              </div>
+              <hr className="text-rose-300" />
+              <div className="flex gap-4 justify-end p-2">
                 <button
                   onClick={() => handleAccept(donor.request_id)}
-                  className="py-2 px-8 bg-rose-400 rounded-lg text-white font-semibold hover:bg-rose-500"
+                  className="flex gap-2 items-center py-2 px-8 bg-slate-400 rounded-2xl font-semibold hover:bg-rose-500"
                 >
+                  <FaTimes />
                   Accept
                 </button>
                 <button
                   onClick={() => handleReject(donor.request_id)}
-                  className="py-2 px-8 bg-rose-400  rounded-lg text-white font-semibold hover:bg-rose-500"
+                  className="flex gap-2 items-center py-2 px-8 bg-red-500  rounded-2xl text-white font-semibold hover:bg-rose-500"
                 >
+                  <FaCheck />
                   Reject
                 </button>
               </div>

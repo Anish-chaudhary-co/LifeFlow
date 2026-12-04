@@ -127,7 +127,7 @@ const PersonalDetailForm = () => {
 
   return (
     <>
-      <div className=" border p-2 border-slate-200 rounded-2xl shadow-2xl bg-white">
+      <div className=" border p-2 border-slate-200 rounded-2xl shadow-2xl bg-white mt-4">
         {isLoadingProfile ? (
           <p role="status">Checking your profile...</p>
         ) : profile ? (
